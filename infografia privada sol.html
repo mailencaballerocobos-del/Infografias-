@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privada del Sol Limpia y Segura</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --verde-oscuro: #0D2B1A;
+  --verde:        #1A5C35;
+  --verde-medio:  #2E8B4F;
+  --verde-claro:  #5CBB7A;
+  --lima:         #A8D96C;
+  --crema:        #F4F0E6;
+  --negro:        #0A0F0C;
+  --gris-oscuro:  #141A15;
+  --gris-medio:   #232B24;
+  --gris-claro:   #8FA890;
+  --rojo-suave:   #C45C3A;
+  --amarillo:     #E8C84A;
+}
+
+body {
+  background: var(--negro);
+  color: var(--crema);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Textura de fondo */
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* ── NAV PILLS ── */
+nav {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(13,43,26,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(92,187,122,0.2);
+  border-radius: 100px;
+  padding: 10px 28px;
+  display: flex; gap: 28px; align-items: center;
+}
+nav a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gris-claro); text-decoration: none;
+  transition: color 0.3s;
+}
+nav a:hover { color: var(--lima); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 100px 72px;
+  position: relative; overflow: hidden;
+}
+
+/* Círculos orgánicos de fondo */
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none; z-index: 0;
+}
+.orb-1 { width:500px; height:500px; background:rgba(46,139,79,0.12); right:-100px; top:-100px; animation: orbFloat 8s ease-in-out infinite; }
+.orb-2 { width:350px; height:350px; background:rgba(168,217,108,0.07); left:-80px; bottom:100px; animation: orbFloat 10s ease-in-out infinite reverse; }
+.orb-3 { width:200px; height:200px; background:rgba(196,92,58,0.06); right:30%; bottom:50px; animation: orbFloat 6s ease-in-out infinite 2s; }
+@keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+/* Ilustración SVG */
+.hero-ilus {
+  position: absolute; right: 60px; top: 50%;
+  transform: translateY(-50%);
+  width: 460px; height: 460px; z-index:1;
+  opacity:0; animation: ilusIn 1.2s ease 0.7s forwards;
+}
+@keyframes ilusIn { from{opacity:0;transform:translateY(-50%) scale(0.88)} to{opacity:1;transform:translateY(-50%) scale(1)} }
+
+.leaf { animation: leafSway 5s ease-in-out infinite; transform-origin: bottom center; }
+.leaf-2 { animation: leafSway 6s ease-in-out infinite 1s reverse; transform-origin: bottom center; }
+.trash-pile { animation: trashBob 3s ease-in-out infinite; }
+@keyframes leafSway { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+@keyframes trashBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.mosquito { animation: buzz 0.5s ease-in-out infinite alternate; }
+@keyframes buzz { from{transform:translate(0,0)} to{transform:translate(4px,3px)} }
+
+/* Hero text */
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(92,187,122,0.15);
+  border: 1px solid rgba(92,187,122,0.35);
+  border-radius: 100px; padding: 7px 18px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 30px;
+  opacity:0; animation: fadeUp 0.8s ease 0.2s both;
+}
+
+h1.hero-h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900; line-height: 0.95;
+  max-width: 640px; position:relative; z-index:2;
+  opacity:0; animation: fadeUp 0.9s ease 0.35s both;
+}
+h1.hero-h1 em { color: var(--verde-claro); font-style:normal; display:block; }
+h1.hero-h1 span { color: var(--lima); font-style:normal; }
+
+.hero-desc {
+  margin-top: 28px; max-width: 500px;
+  font-size: 1rem; color: var(--gris-claro); line-height: 1.75;
+  position:relative; z-index:2;
+  opacity:0; animation: fadeUp 0.9s ease 0.5s both;
+}
+
+.hero-cta {
+  margin-top: 48px; display: inline-flex; align-items: center; gap: 14px;
+  background: var(--verde-medio); color: var(--crema);
+  border: none; border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 14px 28px; cursor: pointer; text-decoration: none;
+  position:relative; z-index:2;
+  opacity:0; animation: fadeUp 0.9s ease 0.7s both;
+  transition: background 0.3s;
+}
+.hero-cta:hover { background: var(--verde-claro); }
+.cta-arrow { animation: ctaBounce 1.5s ease-in-out infinite; }
+@keyframes ctaBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+/* ── FRANJA VERDE ── */
+.franja {
+  width:100%; padding: 20px 72px;
+  background: var(--verde);
+  display: flex; align-items: center; gap: 48px; flex-wrap: wrap;
+  position:relative; z-index:1;
+}
+.franja-item {
+  display:flex; align-items:center; gap: 12px;
+  font-family:'Space Mono', monospace; font-size:0.72rem;
+  letter-spacing:0.1em; color: var(--crema);
+}
+.franja-dot { width:8px; height:8px; border-radius:50%; background:var(--lima); flex-shrink:0; animation: dotBlink 2s ease-in-out infinite; }
+@keyframes dotBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── SECCIONES ── */
+.sec-wrap { position:relative; z-index:1; }
+
+.sec-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 100px 72px;
+}
+
+.sec-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--verde-claro); margin-bottom: 14px;
+  display:flex; align-items:center; gap:14px;
+}
+.sec-label::before { content:''; width:32px; height:1px; background:var(--verde-claro); opacity:0.6; }
+
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900; line-height: 1.08;
+  margin-bottom: 44px;
+}
+
+/* ── DIAGNÓSTICO ── */
+#diagnostico { background: var(--gris-oscuro); }
+
+.diag-layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+.diag-card {
+  background: var(--negro);
+  border: 1px solid rgba(92,187,122,0.12);
+  border-radius: 6px; padding: 32px;
+  position:relative; overflow:hidden;
+  transform: translateY(36px); opacity:0;
+  transition: transform 0.7s ease, opacity 0.7s ease, border-color 0.3s;
+}
+.diag-card:hover { border-color: rgba(92,187,122,0.4); }
+.diag-card.visible { transform:translateY(0); opacity:1; }
+
+.diag-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--verde-medio), var(--lima));
+}
+
+.d-num {
+  font-family: 'Fraunces', serif;
+  font-size: 5rem; font-weight:900; line-height:1;
+  color: rgba(92,187,122,0.08);
+  position:absolute; right:20px; bottom:10px;
+  pointer-events:none;
+}
+.d-ico { font-size:2.2rem; margin-bottom:14px; display:block; }
+.diag-card h3 {
+  font-family:'Fraunces', serif; font-size:1.25rem;
+  color:var(--verde-claro); margin-bottom:10px;
+}
+.diag-card p { font-size:0.85rem; color:var(--gris-claro); line-height:1.7; }
+
+/* card ancha */
+.diag-wide { grid-column: span 2; }
+
+/* ── AFECTADOS ── */
+#afectados { background: var(--negro); }
+
+.afect-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+
+.afect-card {
+  background: var(--gris-oscuro);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius:6px; padding:28px 20px; text-align:center;
+  transform:scale(0.88); opacity:0;
+  transition: transform 0.6s ease, opacity 0.6s ease, box-shadow 0.3s;
+}
+.afect-card:hover { box-shadow:0 0 32px rgba(92,187,122,0.15); }
+.afect-card.visible { transform:scale(1); opacity:1; }
+
+.afect-num {
+  font-family:'Fraunces', serif; font-size:3.5rem; font-weight:900;
+  background: linear-gradient(135deg, var(--verde-claro), var(--lima));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+}
+.afect-label { font-size:0.78rem; color:var(--gris-claro); margin-top:10px; line-height:1.45; }
+
+.afect-grupos {
+  margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;
+}
+.grupo-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(46,139,79,0.18);
+  border:1px solid rgba(92,187,122,0.25);
+  border-radius:100px; padding:8px 18px;
+  font-size:0.82rem; color:var(--verde-claro);
+  transform:translateY(16px); opacity:0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.grupo-pill.visible { transform:translateY(0); opacity:1; }
+
+/* ── EVIDENCIAS ── */
+#evidencias { background: var(--gris-oscuro); }
+
+.ev-masonry { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+
+.ev-card {
+  background: var(--negro);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:6px; padding:28px;
+  transform:translateX(-28px); opacity:0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  cursor:pointer;
+}
+.ev-card:hover .ev-ico-wrap { transform:scale(1.15) rotate(5deg); }
+.ev-card.visible { transform:translateX(0); opacity:1; }
+
+.ev-ico-wrap {
+  width:52px; height:52px;
+  background: rgba(46,139,79,0.2);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem; margin-bottom:16px;
+  transition: transform 0.3s;
+}
+.ev-tipo {
+  font-family:'Space Mono', monospace;
+  font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--verde-claro); margin-bottom:8px;
+}
+.ev-card p { font-size:0.83rem; color:var(--gris-claro); line-height:1.65; }
+
+/* ev grande */
+.ev-large { grid-row: span 2; display:flex; flex-direction:column; }
+
+/* ── MARCO LEGAL ── */
+#legal { background: var(--verde-oscuro); }
+
+.legal-cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+
+.ley-card {
+  background: rgba(255,255,255,0.04);
+  border:1px solid rgba(92,187,122,0.18);
+  border-radius:6px; padding:26px 22px;
+  transform:translateY(24px); opacity:0;
+  transition: transform 0.55s ease, opacity 0.55s ease, background 0.3s;
+  cursor:pointer;
+}
+.ley-card:hover { background: rgba(92,187,122,0.1); }
+.ley-card.visible { transform:translateY(0); opacity:1; }
+
+.ley-art {
+  font-family:'Space Mono', monospace;
+  font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--lima); margin-bottom:8px; font-weight:700;
+}
+.ley-nombre {
+  font-family:'Fraunces', serif; font-size:1.05rem;
+  color:var(--crema); margin-bottom:8px;
+}
+.ley-desc { font-size:0.8rem; color:rgba(244,240,230,0.6); line-height:1.6; }
+
+/* ── RUTA DE ACCIÓN ── */
+#acciones { background: var(--negro); }
+
+.steps { display:flex; flex-direction:column; gap:0; margin-top:8px; }
+
+.step {
+  display:grid; grid-template-columns:80px 1fr;
+  gap:0; position:relative;
+  transform:translateX(-24px); opacity:0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.step.visible { transform:translateX(0); opacity:1; }
+
+.step-left {
+  display:flex; flex-direction:column; align-items:center; padding-top:32px;
+}
+.step-circle {
+  width:44px; height:44px; border-radius:50%;
+  background: var(--verde-medio);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif; font-size:1.2rem; font-weight:900;
+  color:var(--crema); flex-shrink:0; z-index:1;
+  box-shadow:0 0 0 6px rgba(46,139,79,0.2);
+}
+.step-line {
+  flex:1; width:2px;
+  background: linear-gradient(180deg, var(--verde-medio), transparent);
+  margin-top:8px;
+}
+.step:last-child .step-line { display:none; }
+
+.step-body {
+  padding: 28px 0 32px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.step:last-child .step-body { border-bottom:none; }
+
+.step-tag {
+  font-family:'Space Mono', monospace;
+  font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--verde-claro); margin-bottom:8px;
+}
+.step-body h4 {
+  font-family:'Fraunces', serif; font-size:1.35rem;
+  color:var(--crema); margin-bottom:8px;
+}
+.step-body p { font-size:0.85rem; color:var(--gris-claro); line-height:1.7; max-width:680px; }
+
+/* ── IMPACTO ── */
+#impacto { background: var(--gris-oscuro); }
+
+.imp-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+
+.imp-card {
+  background: var(--negro);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:6px; padding:28px 22px;
+  display:flex; flex-direction:column; gap:12px;
+  transform:translateY(28px); opacity:0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  position:relative; overflow:hidden;
+}
+.imp-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--verde-medio), var(--lima));
+  transform:scaleX(0); transform-origin:left;
+  transition: transform 0.45s ease;
+}
+.imp-card:hover::before { transform:scaleX(1); }
+.imp-card.visible { transform:translateY(0); opacity:1; }
+
+.imp-ico { font-size:2rem; }
+.imp-card h4 {
+  font-family:'Fraunces', serif; font-size:1.05rem;
+  color:var(--verde-claro);
+}
+.imp-card p { font-size:0.8rem; color:var(--gris-claro); line-height:1.6; }
+
+/* ── CIERRE ── */
+#cierre {
+  background: var(--verde-oscuro);
+  position:relative; overflow:hidden;
+}
+#cierre .sec-inner { text-align:center; }
+
+.cierre-ring {
+  position:absolute; border-radius:50%;
+  border:1px solid rgba(92,187,122,0.1);
+  pointer-events:none;
+}
+.ring1 { width:600px; height:600px; left:50%; top:50%; transform:translate(-50%,-50%); animation:ringPulse 4s ease-in-out infinite; }
+.ring2 { width:400px; height:400px; left:50%; top:50%; transform:translate(-50%,-50%); animation:ringPulse 4s ease-in-out infinite 1s; }
+.ring3 { width:200px; height:200px; left:50%; top:50%; transform:translate(-50%,-50%); animation:ringPulse 4s ease-in-out infinite 2s; }
+@keyframes ringPulse { 0%,100%{opacity:0.4;transform:translate(-50%,-50%) scale(1)} 50%{opacity:0.8;transform:translate(-50%,-50%) scale(1.04)} }
+
+.cierre-icon { font-size:3.5rem; display:block; margin-bottom:24px; animation:ciereFloat 3s ease-in-out infinite; }
+@keyframes ciereFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.cierre-q {
+  font-family:'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight:900; color:var(--crema);
+  max-width:780px; margin:0 auto 20px; line-height:1.15;
+  position:relative; z-index:1;
+}
+.cierre-q em { color:var(--verde-claro); font-style:normal; }
+
+.cierre-sub {
+  font-size:0.9rem; color:var(--gris-claro);
+  position:relative; z-index:1;
+}
+
+.cierre-chips {
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  margin-top:32px; position:relative; z-index:1;
+}
+.chip {
+  background: rgba(92,187,122,0.15);
+  border:1px solid rgba(92,187,122,0.3);
+  border-radius:100px; padding:8px 20px;
+  font-family:'Space Mono', monospace;
+  font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--verde-claro);
+}
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .diag-layout, .legal-cards, .imp-grid { grid-template-columns:1fr; }
+  .diag-wide { grid-column:span 1; }
+  .afect-grid { grid-template-columns:1fr 1fr; }
+  .ev-masonry { grid-template-columns:1fr; }
+  .ev-large { grid-row:span 1; }
+  .hero-ilus { display:none; }
+  .sec-inner, #hero { padding:70px 28px; }
+  nav { display:none; }
+  .franja { padding:20px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#diagnostico">Diagnóstico</a>
+  <a href="#afectados">Afectados</a>
+  <a href="#evidencias">Evidencias</a>
+  <a href="#legal">Marco Legal</a>
+  <a href="#acciones">Acciones</a>
+  <a href="#impacto">Impacto</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Ilustración SVG -->
+  <div class="hero-ilus">
+    <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fondo círculo -->
+      <circle cx="230" cy="230" r="218" fill="#0D2B1A" stroke="rgba(92,187,122,0.15)" stroke-width="1.5"/>
+      <circle cx="230" cy="230" r="218" stroke="#1A5C35" stroke-width="1" stroke-dasharray="10 16" opacity="0.3"/>
+
+      <!-- Calle / suelo -->
+      <rect x="60" y="330" width="340" height="50" rx="4" fill="#141A15"/>
+      <rect x="60" y="335" width="340" height="2" fill="rgba(92,187,122,0.08)"/>
+
+      <!-- Lote baldío fondo -->
+      <rect x="80" y="200" width="300" height="135" rx="4" fill="#0A0F0C" stroke="rgba(196,92,58,0.2)" stroke-width="1"/>
+
+      <!-- Pila de basura -->
+      <g class="trash-pile">
+        <!-- bolsas -->
+        <ellipse cx="165" cy="310" rx="40" ry="22" fill="#1A2E1C"/>
+        <ellipse cx="200" cy="305" rx="35" ry="20" fill="#142412"/>
+        <ellipse cx="235" cy="312" rx="38" ry="18" fill="#1A2E1C"/>
+        <!-- botellas -->
+        <rect x="190" y="275" width="12" height="30" rx="4" fill="#2E8B4F" opacity="0.7"/>
+        <rect x="208" y="280" width="10" height="25" rx="3" fill="#4a9a6f" opacity="0.6"/>
+        <!-- bolsa plástico -->
+        <path d="M150 295 Q165 268 180 280 Q170 308 150 295Z" fill="#1f3d22" stroke="rgba(92,187,122,0.2)" stroke-width="0.5"/>
+        <!-- basura suelta -->
+        <rect x="225" y="295" width="20" height="8" rx="2" fill="#8FA890" opacity="0.4"/>
+        <rect x="248" y="290" width="14" height="6" rx="2" fill="#5CBB7A" opacity="0.3"/>
+        <circle cx="260" cy="303" r="5" fill="#142412"/>
+        <circle cx="278" cy="297" r="4" fill="#1A2E1C"/>
+        <!-- escombros -->
+        <path d="M120 318 L140 318 L132 308Z" fill="#2C2B27" opacity="0.8"/>
+        <path d="M275 320 L295 320 L285 312Z" fill="#2C2B27" opacity="0.7"/>
+      </g>
+
+      <!-- Mosquitos -->
+      <g class="mosquito" style="transform-origin:340px 240px">
+        <circle cx="340" cy="240" r="5" fill="rgba(196,92,58,0.6)"/>
+        <path d="M335 237 Q330 232 325 235" stroke="rgba(196,92,58,0.5)" stroke-width="1.5" fill="none"/>
+        <path d="M345 237 Q350 232 355 235" stroke="rgba(196,92,58,0.5)" stroke-width="1.5" fill="none"/>
+      </g>
+      <g class="mosquito" style="transform-origin:300px 260px; animation-delay:0.3s;">
+        <circle cx="300" cy="260" r="4" fill="rgba(196,92,58,0.4)"/>
+        <path d="M296 258 Q291 253 286 256" stroke="rgba(196,92,58,0.4)" stroke-width="1" fill="none"/>
+        <path d="M304 258 Q309 253 314 256" stroke="rgba(196,92,58,0.4)" stroke-width="1" fill="none"/>
+      </g>
+
+      <!-- Planta / árbol (resistiendo) -->
+      <g class="leaf">
+        <rect x="118" y="240" width="8" height="75" rx="4" fill="#1A5C35"/>
+        <ellipse cx="122" cy="228" rx="28" ry="22" fill="#2E8B4F"/>
+        <ellipse cx="108" cy="238" rx="18" ry="14" fill="#2E8B4F"/>
+        <ellipse cx="136" cy="236" rx="16" ry="12" fill="#3a9e62"/>
+      </g>
+      <g class="leaf-2">
+        <rect x="96" y="255" width="6" height="55" rx="3" fill="#1A5C35"/>
+        <ellipse cx="99" cy="244" rx="20" ry="15" fill="#1A5C35"/>
+      </g>
+
+      <!-- Alcantarilla tapada -->
+      <rect x="195" y="340" width="70" height="16" rx="3" fill="#0A0F0C" stroke="rgba(196,92,58,0.4)" stroke-width="1.5"/>
+      <rect x="200" y="344" width="60" height="3" rx="1.5" fill="#1A2E1C"/>
+      <rect x="200" y="349" width="60" height="3" rx="1.5" fill="#1A2E1C"/>
+      <!-- agua estancada -->
+      <ellipse cx="185" cy="352" rx="22" ry="6" fill="#1A3A5C" opacity="0.5"/>
+
+      <!-- Texto central -->
+      <text x="230" y="225" text-anchor="middle" font-family="'Fraunces'" font-size="14" fill="rgba(92,187,122,0.4)" letter-spacing="3">PRIVADA DEL SOL</text>
+      <text x="230" y="244" text-anchor="middle" font-family="'Space Mono'" font-size="9" fill="rgba(196,92,58,0.5)" letter-spacing="2">CONTAMINACIÓN AMBIENTAL</text>
+
+      <!-- Malos olores (líneas onduladas) -->
+      <path d="M170 270 Q175 262 180 270 Q185 278 190 270" stroke="rgba(196,92,58,0.3)" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M220 268 Q225 260 230 268 Q235 276 240 268" stroke="rgba(196,92,58,0.25)" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <path d="M255 272 Q260 264 265 272" stroke="rgba(196,92,58,0.2)" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-tag">🌿 Chuburná, Mérida · Propuesta Ciudadana</div>
+  <h1 class="hero-h1">
+    <em>Privada del Sol</em>
+    <span>Limpia</span>
+    y Segura
+  </h1>
+  <p class="hero-desc">
+    Estrategia ciudadana para combatir la contaminación ambiental por acumulación de basura, fauna nociva e inundaciones en Privada del Sol, Chuburná.
+  </p>
+  <a class="hero-cta" href="#diagnostico">
+    Ver propuesta completa <span class="cta-arrow">↓</span>
+  </a>
+</section>
+
+<!-- FRANJA -->
+<div class="franja">
+  <div class="franja-item"><div class="franja-dot"></div>Autoridad responsable: Ayuntamiento de Mérida</div>
+  <div class="franja-item"><div class="franja-dot"></div>Dirección de Servicios Públicos</div>
+  <div class="franja-item"><div class="franja-dot"></div>Dirección de Desarrollo Urbano y Medio Ambiente</div>
+</div>
+
+<!-- ══════════ DIAGNÓSTICO ══════════ -->
+<div class="sec-wrap" id="diagnostico" style="background:var(--gris-oscuro)">
+  <div class="sec-inner">
+    <div class="sec-label">01 — Diagnóstico del Problema</div>
+    <h2 class="sec-title">¿Qué está pasando<br>en Privada del Sol?</h2>
+
+    <div class="diag-layout">
+      <div class="diag-card" data-delay="0">
+        <div class="d-num">01</div>
+        <span class="d-ico">🗑️</span>
+        <h3>Acumulación de Residuos</h3>
+        <p>Bolsas de plástico, botellas, envolturas, restos de comida y escombros se acumulan en calles, lotes baldíos y áreas comunes, generando una imagen urbana deteriorada y focos de infección constantes.</p>
+      </div>
+      <div class="diag-card" data-delay="120">
+        <div class="d-num">02</div>
+        <span class="d-ico">🦟</span>
+        <h3>Fauna Nociva y Riesgo a la Salud</h3>
+        <p>La basura acumulada propicia la proliferación de mosquitos, moscas y ratas, además de generar malos olores y contaminación del suelo que pone en riesgo directo la salud de los vecinos.</p>
+      </div>
+      <div class="diag-card" data-delay="240">
+        <div class="d-num">03</div>
+        <span class="d-ico">🌧️</span>
+        <h3>Inundaciones en Temporada de Lluvias</h3>
+        <p>La basura obstruye alcantarillas y drenajes, favoreciendo inundaciones en las calles de la privada durante la temporada de lluvias, agravando el daño a la infraestructura y la movilidad.</p>
+      </div>
+      <div class="diag-card diag-wide" data-delay="360">
+        <div class="d-num">04</div>
+        <span class="d-ico">🏛️</span>
+        <h3>Falta de Supervisión y Recolección Deficiente</h3>
+        <p>La ausencia de recolección frecuente, escasez de contenedores comunitarios y nula supervisión por parte del Ayuntamiento de Mérida generan un círculo de abandono urbano. Muchos habitantes señalan que sus reportes no reciben seguimiento, lo que provoca desinterés y normalización del problema.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AFECTADOS ══════════ -->
+<div class="sec-wrap" id="afectados" style="background:var(--negro)">
+  <div class="sec-inner">
+    <div class="sec-label">02 — Impacto Social</div>
+    <h2 class="sec-title">¿A Quiénes Afecta?</h2>
+
+    <div class="afect-grid">
+      <div class="afect-card" data-delay="0">
+        <div class="afect-num" data-target="100" data-suffix="%">0</div>
+        <div class="afect-label">de los vecinos convive diariamente con focos de infección y contaminación visual</div>
+      </div>
+      <div class="afect-card" data-delay="120">
+        <div class="afect-num" data-target="3">0</div>
+        <div class="afect-label">grupos más vulnerables: niños, adultos mayores y personas con enfermedades respiratorias</div>
+      </div>
+      <div class="afect-card" data-delay="240">
+        <div class="afect-num" data-target="4" data-suffix=" tipos">0</div>
+        <div class="afect-label">de residuos: plásticos, orgánicos, envolturas y escombros sin gestión adecuada</div>
+      </div>
+      <div class="afect-card" data-delay="360">
+        <div class="afect-num" data-target="0" data-label="NINGÚN">0</div>
+        <div class="afect-label">seguimiento suficiente a las denuncias ciudadanas por parte de las autoridades</div>
+      </div>
+    </div>
+
+    <div class="afect-grupos">
+      <div class="grupo-pill" data-delay="500">👧 Niñas y niños</div>
+      <div class="grupo-pill" data-delay="580">👴 Adultos mayores</div>
+      <div class="grupo-pill" data-delay="660">🫁 Enfermos respiratorios</div>
+      <div class="grupo-pill" data-delay="740">🏠 Familias en general</div>
+      <div class="grupo-pill" data-delay="820">🐾 Mascotas y fauna local</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EVIDENCIAS ══════════ -->
+<div class="sec-wrap" id="evidencias" style="background:var(--gris-oscuro)">
+  <div class="sec-inner">
+    <div class="sec-label">03 — Sustento Probatorio</div>
+    <h2 class="sec-title">Las Evidencias</h2>
+
+    <div class="ev-masonry">
+      <div class="ev-card ev-large" data-delay="0">
+        <div class="ev-ico-wrap">📸</div>
+        <div class="ev-tipo">Evidencia Fotográfica</div>
+        <p>Fotografías de calles con acumulación de basura en bolsas sin recolectar, lotes baldíos convertidos en tiraderos clandestinos con escombros y residuos mezclados, e imágenes de alcantarillas tapadas que retienen agua durante las lluvias.</p>
+        <div style="margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.07);font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--verde-claro);letter-spacing:0.1em;">
+          RECOMENDADO: Documentar con fecha, hora y ubicación exacta dentro de Privada del Sol.
+        </div>
+      </div>
+
+      <div class="ev-card" data-delay="100">
+        <div class="ev-ico-wrap">🗣️</div>
+        <div class="ev-tipo">Testimonio Vecinal</div>
+        <p>"Mis hijos no pueden jugar en la calle porque hay basura y moscas por todos lados. Ya hemos reportado pero nadie viene." — Vecina de Privada del Sol, Chuburná.</p>
+      </div>
+
+      <div class="ev-card" data-delay="200">
+        <div class="ev-ico-wrap">📰</div>
+        <div class="ev-tipo">Respaldo Periodístico</div>
+        <p>Noticias locales de medios como Milenio Novedades y Diario de Yucatán han documentado el problema de acumulación de residuos en colonias de Mérida sin recolección suficiente.</p>
+      </div>
+
+      <div class="ev-card" data-delay="300">
+        <div class="ev-ico-wrap">🦟</div>
+        <div class="ev-tipo">Riesgo Epidemiológico</div>
+        <p>La Secretaría de Salud de Yucatán advierte que la basura acumulada es el principal criadero de mosquito Aedes aegypti, vector del dengue, zika y chikungunya, enfermedades endémicas en la región.</p>
+      </div>
+
+      <div class="ev-card" data-delay="400">
+        <div class="ev-ico-wrap">💧</div>
+        <div class="ev-tipo">Inundaciones Documentadas</div>
+        <p>Durante la temporada de lluvias, vecinos reportan en redes sociales y grupos comunitarios cómo las alcantarillas obstruidas por basura provocan encharcamientos que afectan la movilidad y los inmuebles.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MARCO LEGAL ══════════ -->
+<div class="sec-wrap" id="legal" style="background:var(--verde-oscuro)">
+  <div class="sec-inner">
+    <div class="sec-label" style="color:var(--lima)">04 — Arsenal Jurídico</div>
+    <h2 class="sec-title">Las Leyes que nos<br>Protegen</h2>
+
+    <div class="legal-cards">
+      <div class="ley-card" data-delay="0">
+        <div class="ley-art">Art. 4° Constitucional</div>
+        <div class="ley-nombre">Derecho a un Medio Ambiente Sano</div>
+        <div class="ley-desc">Toda persona tiene derecho a un medio ambiente sano para su desarrollo y bienestar. El Estado garantizará el respeto a este derecho.</div>
+      </div>
+      <div class="ley-card" data-delay="80">
+        <div class="ley-art">Art. 8° Constitucional</div>
+        <div class="ley-nombre">Derecho de Petición</div>
+        <div class="ley-desc">Los ciudadanos pueden presentar peticiones por escrito a las autoridades, quienes están obligadas a responder en términos de ley.</div>
+      </div>
+      <div class="ley-card" data-delay="160">
+        <div class="ley-art">Art. 35° Constitucional</div>
+        <div class="ley-nombre">Participación Ciudadana</div>
+        <div class="ley-desc">Reconoce el derecho de los ciudadanos a participar activamente en la vigilancia y exigencia de servicios y asuntos públicos.</div>
+      </div>
+      <div class="ley-card" data-delay="240">
+        <div class="ley-art">LGEEPA</div>
+        <div class="ley-nombre">Equilibrio Ecológico y Protección Ambiental</div>
+        <div class="ley-desc">Establece la obligación de las autoridades de prevenir y controlar la contaminación ambiental en todos sus ámbitos.</div>
+      </div>
+      <div class="ley-card" data-delay="320">
+        <div class="ley-art">Ley de Residuos — Yucatán</div>
+        <div class="ley-nombre">Gestión Integral de Residuos</div>
+        <div class="ley-desc">Regula el manejo adecuado de residuos sólidos y sanciona la contaminación de espacios públicos en el Estado de Yucatán.</div>
+      </div>
+      <div class="ley-card" data-delay="400">
+        <div class="ley-art">Reglamento de Limpia — Mérida</div>
+        <div class="ley-nombre">Obligaciones Municipales</div>
+        <div class="ley-desc">Determina las obligaciones del Ayuntamiento de Mérida respecto a la recolección de basura y mantenimiento de espacios públicos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ACCIONES ══════════ -->
+<div class="sec-wrap" id="acciones" style="background:var(--negro)">
+  <div class="sec-inner">
+    <div class="sec-label">05 — Ruta de Acción Legal</div>
+    <h2 class="sec-title">¿Cómo Obligar<br>a las Autoridades?</h2>
+
+    <div class="steps">
+      <div class="step" data-delay="0">
+        <div class="step-left">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Acción 01 — Inmediata</div>
+          <h4>Solicitud Formal al Ayuntamiento de Mérida</h4>
+          <p>Redactar un escrito ciudadano firmado por vecinos invocando el Art. 8° Constitucional, exigiendo: mayor frecuencia de recolección de basura, limpieza de lotes baldíos, instalación de contenedores comunitarios y campañas ambientales en la colonia. El municipio está obligado a responder.</p>
+        </div>
+      </div>
+
+      <div class="step" data-delay="150">
+        <div class="step-left">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Acción 02 — Transparencia</div>
+          <h4>Solicitud de Acceso a la Información (INAIP Yucatán)</h4>
+          <p>Exigir información pública sobre el presupuesto destinado a limpieza urbana en Chuburná, los programas ambientales municipales activos y los reportes de atención ciudadana sobre contaminación recibidos y atendidos en la zona.</p>
+        </div>
+      </div>
+
+      <div class="step" data-delay="300">
+        <div class="step-left">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Acción 03 — Comunidad</div>
+          <h4>Brigadas Vecinales de Limpieza y Documentación</h4>
+          <p>Organizar jornadas comunitarias de limpieza y reciclaje, y paralelamente documentar con fotografías, fechas y ubicaciones los puntos de mayor contaminación. Esta evidencia respalda cualquier recurso legal o denuncia posterior.</p>
+        </div>
+      </div>
+
+      <div class="step" data-delay="450">
+        <div class="step-left">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Acción 04 — Organización</div>
+          <h4>Comité Vecinal Ambiental Permanente</h4>
+          <p>Crear un comité integrado por habitantes de la privada para documentar incidencias de manera continua, mantener comunicación directa con las autoridades municipales y dar seguimiento a los compromisos adquiridos por el Ayuntamiento.</p>
+        </div>
+      </div>
+
+      <div class="step" data-delay="600">
+        <div class="step-left">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Acción 05 — Denuncia Formal</div>
+          <h4>Denuncia ante PROFEPA / Contraloría Municipal</h4>
+          <p>Si el Ayuntamiento omite actuar de manera reiterada, presentar denuncia ambiental ante la Procuraduría Federal de Protección al Ambiente (PROFEPA) o queja ante la Comisión de Derechos Humanos del Estado de Yucatán por vulneración al derecho al medio ambiente sano.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ IMPACTO ══════════ -->
+<div class="sec-wrap" id="impacto" style="background:var(--gris-oscuro)">
+  <div class="sec-inner">
+    <div class="sec-label">06 — Impacto Esperado</div>
+    <h2 class="sec-title">Si lo Logramos…</h2>
+
+    <div class="imp-grid">
+      <div class="imp-card" data-delay="0">
+        <div class="imp-ico">🌿</div>
+        <h4>Ambiente Sano y Limpio</h4>
+        <p>Disminución visible de basura, malos olores y contaminación del suelo en calles y áreas comunes de la privada.</p>
+      </div>
+      <div class="imp-card" data-delay="100">
+        <div class="imp-ico">💊</div>
+        <h4>Menos Enfermedades</h4>
+        <p>Reducción de enfermedades relacionadas con fauna nociva: dengue, salmonelosis, leptospirosis y afecciones respiratorias.</p>
+      </div>
+      <div class="imp-card" data-delay="200">
+        <div class="imp-ico">🌧️</div>
+        <h4>Prevención de Inundaciones</h4>
+        <p>Alcantarillas libres de obstrucciones permiten el drenaje correcto del agua pluvial, evitando encharcamientos en la colonia.</p>
+      </div>
+      <div class="imp-card" data-delay="300">
+        <div class="imp-ico">🤝</div>
+        <h4>Convivencia Vecinal</h4>
+        <p>Un entorno limpio fortalece el tejido social y la identidad comunitaria, recuperando espacios para la convivencia familiar y colectiva.</p>
+      </div>
+      <div class="imp-card" data-delay="400">
+        <div class="imp-ico">✊</div>
+        <h4>Cultura de Participación</h4>
+        <p>Demostrar que la organización ciudadana puede obligar a las autoridades a cumplir sus responsabilidades y rendir cuentas.</p>
+      </div>
+      <div class="imp-card" data-delay="500">
+        <div class="imp-ico">♻️</div>
+        <h4>Responsabilidad Ambiental</h4>
+        <p>Fomentar hábitos de reciclaje y disposición correcta de residuos que trasciendan más allá de una jornada de limpieza.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CIERRE ══════════ -->
+<div class="sec-wrap" id="cierre">
+  <div class="sec-inner" style="padding:100px 72px;">
+    <div class="cierre-ring ring1"></div>
+    <div class="cierre-ring ring2"></div>
+    <div class="cierre-ring ring3"></div>
+
+    <span class="cierre-icon">🌿</span>
+    <p class="cierre-q">
+      ¿Cuánto tiempo más vamos a normalizar vivir entre basura cuando la ley ya nos da las herramientas para <em>exigir el cambio</em>?
+    </p>
+    <p class="cierre-sub">Defender tu derecho a un medio ambiente sano no es opcional — está en la Constitución.</p>
+
+    <div class="cierre-chips">
+      <div class="chip">Art. 4° Constitucional</div>
+      <div class="chip">Art. 8° Derecho de Petición</div>
+      <div class="chip">LGEEPA</div>
+      <div class="chip">Ley de Residuos Yucatán</div>
+      <div class="chip">Reglamento de Limpia Mérida</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── INTERSECTION OBSERVER ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const delay = parseInt(el.dataset.delay || 0);
+    setTimeout(() => {
+      el.classList.add('visible');
+      // Contadores
+      const numEl = el.querySelector('.afect-num');
+      if (numEl && numEl.dataset.target !== undefined) animateCount(numEl);
+    }, delay);
+    io.unobserve(el);
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(
+  '.diag-card, .afect-card, .grupo-pill, .ev-card, .ley-card, .step, .imp-card'
+).forEach(el => io.observe(el));
+
+// ── CONTADOR ──
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const label  = el.dataset.label || '';
+  if (label) { el.textContent = label; return; }
+  let start = null;
+  const dur = 1400;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    el.textContent = Math.floor(ease(p) * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(step);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelector('.hero-cta').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('diagnostico').scrollIntoView({ behavior:'smooth' });
+});
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior:'smooth' });
+  });
+});
+</script>
+</body>
+</html>

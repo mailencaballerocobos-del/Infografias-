@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calles Seguras para Umán</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --naranja: #E8601C;
+  --naranja2: #FF8C42;
+  --amarillo: #F5C842;
+  --negro: #0E0D0B;
+  --gris-oscuro: #1A1916;
+  --gris-medio: #2C2B27;
+  --gris-claro: #B0AA9E;
+  --blanco: #F2EFE8;
+  --verde: #4CAF50;
+  --rojo: #D94F3B;
+}
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'Sora', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── RUIDO DE FONDO ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: 0.35;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 80px 64px;
+  position: relative; overflow: hidden;
+}
+
+.hero-bg-asphalt {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+      transparent 1px, transparent 60px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+      transparent 1px, transparent 60px
+    );
+}
+
+/* Crack SVG animado */
+.crack {
+  position: absolute; right: 80px; top: 50%;
+  transform: translateY(-50%);
+  width: 420px; height: 420px; z-index: 1;
+  opacity: 0; animation: crackIn 1.2s ease 0.6s forwards;
+}
+@keyframes crackIn {
+  from { opacity:0; transform: translateY(-50%) scale(0.85); }
+  to   { opacity:1; transform: translateY(-50%) scale(1); }
+}
+
+.crack-svg { width:100%; height:100%; }
+
+.bache-circle {
+  animation: bacheFloat 4s ease-in-out infinite;
+}
+@keyframes bacheFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Etiqueta naranja flotante */
+.badge-hero {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--naranja); color: var(--negro);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 2px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s both;
+}
+
+h1.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.93; color: var(--blanco);
+  max-width: 680px; position: relative; z-index: 2;
+  opacity: 0; animation: fadeUp 0.9s ease 0.4s both;
+}
+h1.hero-title span { color: var(--naranja); display: block; }
+
+.hero-sub {
+  margin-top: 28px; max-width: 540px;
+  font-size: 1rem; color: var(--gris-claro); line-height: 1.75;
+  position: relative; z-index: 2;
+  opacity: 0; animation: fadeUp 0.9s ease 0.6s both;
+}
+
+.hero-scroll {
+  margin-top: 56px; display: flex; align-items: center; gap: 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  color: var(--naranja); letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: 0; animation: fadeUp 0.9s ease 0.9s both;
+  cursor: pointer; text-decoration: none;
+}
+.hero-scroll .arrow { animation: bounce 1.5s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* ─── SECCIONES GENERALES ─── */
+section {
+  position: relative; z-index: 1;
+  padding: 100px 64px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--naranja); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.sec-label::after {
+  content:''; flex:1; max-width:50px; height:1px;
+  background:var(--naranja); opacity:0.5;
+}
+
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05; margin-bottom: 40px;
+}
+
+/* ─── DIVISOR ASFALTO ─── */
+.asphalt-divider {
+  width: 100%; height: 32px; position: relative; overflow: hidden;
+  background: var(--gris-oscuro);
+}
+.asphalt-divider::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 40px,
+    rgba(245,200,66,0.6) 40px, rgba(245,200,66,0.6) 80px
+  );
+  background-size: 160px 100%;
+  animation: roadLine 3s linear infinite;
+}
+@keyframes roadLine { to { background-position: 160px 0; } }
+
+/* ─── DIAGNÓSTICO ─── */
+#diagnostico { background: var(--gris-oscuro); max-width:100%; padding: 100px 64px; }
+#diagnostico > .inner { max-width:1200px; margin:0 auto; }
+
+.diag-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px; margin-top: 20px;
+}
+
+.diag-card {
+  background: var(--negro);
+  border: 1px solid rgba(232,96,28,0.2);
+  border-radius: 4px; padding: 32px;
+  position: relative; overflow: hidden;
+  transform: translateY(40px); opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease, border-color 0.3s;
+}
+.diag-card:hover { border-color: rgba(232,96,28,0.6); }
+.diag-card.visible { transform: translateY(0); opacity: 1; }
+
+.diag-card::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+}
+
+.diag-ico {
+  font-size: 2.4rem; margin-bottom: 16px; display: block;
+  animation: iconPulse 3s ease-in-out infinite;
+}
+@keyframes iconPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+
+.diag-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; color: var(--naranja2); margin-bottom: 12px;
+}
+.diag-card p { font-size: 0.88rem; color: var(--gris-claro); line-height: 1.7; }
+
+/* ─── AFECTADOS / STATS ─── */
+#afectados { padding: 100px 64px; max-width:100%; background: var(--negro); }
+#afectados > .inner { max-width:1200px; margin:0 auto; }
+
+.stats-row {
+  display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px;
+}
+
+.stat-box {
+  flex: 1; min-width: 180px;
+  background: var(--gris-oscuro);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px; padding: 32px 28px;
+  text-align: center;
+  transform: scale(0.9); opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease, box-shadow 0.3s;
+}
+.stat-box:hover { box-shadow: 0 0 30px rgba(232,96,28,0.2); }
+.stat-box.visible { transform: scale(1); opacity: 1; }
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem; line-height: 1;
+  background: linear-gradient(135deg, var(--naranja), var(--amarillo));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.8rem; color: var(--gris-claro); margin-top: 8px; line-height: 1.4; }
+
+/* ─── EVIDENCIAS ─── */
+#evidencias { background: var(--gris-oscuro); max-width:100%; padding: 100px 64px; }
+#evidencias > .inner { max-width:1200px; margin:0 auto; }
+
+.ev-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px; margin-top: 20px;
+}
+
+.ev-card {
+  background: var(--negro);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px; padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transform: translateX(-30px); opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  cursor: pointer;
+}
+.ev-card:hover .ev-icon { transform: rotate(10deg) scale(1.2); }
+.ev-card.visible { transform: translateX(0); opacity: 1; }
+
+.ev-icon { font-size: 2rem; transition: transform 0.3s; }
+.ev-tipo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--naranja); font-weight: 600;
+}
+.ev-card p { font-size: 0.83rem; color: var(--gris-claro); line-height: 1.6; }
+
+/* ─── MARCO LEGAL ─── */
+#legal { padding: 100px 64px; max-width:1200px; margin:0 auto; }
+
+.legal-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;
+}
+
+.ley-card {
+  background: var(--gris-oscuro);
+  border-left: 3px solid var(--naranja);
+  border-radius: 0 4px 4px 0;
+  padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 6px;
+  transform: translateX(-20px); opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease, background 0.3s;
+  cursor: pointer;
+}
+.ley-card:hover { background: rgba(232,96,28,0.1); }
+.ley-card.visible { transform: translateX(0); opacity: 1; }
+
+.ley-art {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; color: var(--naranja2);
+  letter-spacing: 0.1em; font-weight: 600;
+}
+.ley-nombre { font-size: 0.92rem; font-weight: 600; color: var(--blanco); }
+.ley-desc { font-size: 0.8rem; color: var(--gris-claro); line-height: 1.5; }
+
+/* ─── RUTA DE ACCIÓN (TIMELINE) ─── */
+#acciones { background: var(--gris-oscuro); max-width:100%; padding: 100px 64px; }
+#acciones > .inner { max-width:1200px; margin:0 auto; }
+
+.timeline {
+  position: relative; padding-left: 32px; margin-top: 32px;
+}
+.timeline::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--naranja), var(--amarillo), transparent);
+}
+
+.tl-item {
+  position: relative; margin-bottom: 36px;
+  padding: 24px 28px;
+  background: var(--negro);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  transform: translateX(20px); opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.tl-item:hover { border-color: rgba(232,96,28,0.4); }
+.tl-item.visible { transform: translateX(0); opacity: 1; }
+
+.tl-item::before {
+  content:''; position:absolute;
+  left: -40px; top: 28px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 0 4px rgba(232,96,28,0.25);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%,100%{ box-shadow: 0 0 0 4px rgba(232,96,28,0.25); }
+  50%    { box-shadow: 0 0 0 10px rgba(232,96,28,0.08); }
+}
+
+.tl-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; color: var(--naranja);
+  letter-spacing: 0.2em; margin-bottom: 8px;
+}
+.tl-item h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem; color: var(--blanco); margin-bottom: 8px;
+}
+.tl-item p { font-size: 0.84rem; color: var(--gris-claro); line-height: 1.65; }
+
+/* ─── IMPACTO ─── */
+#impacto { padding: 100px 64px; max-width:1200px; margin:0 auto; }
+
+.impacto-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; margin-top: 32px;
+}
+
+.imp-card {
+  background: var(--gris-oscuro);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px; padding: 28px 24px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  transform: translateY(30px); opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.imp-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.imp-card:hover::after { transform: scaleX(1); }
+.imp-card.visible { transform: translateY(0); opacity: 1; }
+
+.imp-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+.imp-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; color: var(--naranja2); margin-bottom: 8px;
+}
+.imp-card p { font-size: 0.8rem; color: var(--gris-claro); line-height: 1.6; }
+
+/* ─── CIERRE / PREGUNTA ─── */
+#cierre {
+  background: var(--naranja); max-width:100%;
+  padding: 80px 64px; text-align: center;
+  position: relative; overflow: hidden;
+}
+#cierre::before {
+  content:''; position:absolute; inset:0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent, transparent 10px,
+    rgba(0,0,0,0.06) 10px, rgba(0,0,0,0.06) 20px
+  );
+}
+#cierre > * { position: relative; z-index:1; }
+
+.cierre-q {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--negro); line-height: 1.1;
+  max-width: 800px; margin: 0 auto 20px;
+}
+.cierre-sub { font-size: 0.9rem; color: rgba(0,0,0,0.6); }
+
+/* ─── ANIMACIONES ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  section, #diagnostico, #afectados, #evidencias, #acciones, #cierre { padding: 70px 28px; }
+  #hero { padding: 80px 28px; }
+  h1.hero-title { font-size: 3.8rem; }
+  .diag-grid, .legal-grid, .impacto-grid { grid-template-columns: 1fr; }
+  .crack { display: none; }
+  .stats-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg-asphalt"></div>
+
+  <!-- Ilustración SVG de bache -->
+  <div class="crack">
+    <svg class="crack-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Asfalto de fondo -->
+      <circle cx="200" cy="200" r="190" fill="#1A1916" stroke="#2C2B27" stroke-width="2"/>
+      <!-- Grietas -->
+      <path d="M200 200 L160 140 L130 100" stroke="#E8601C" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <path d="M200 200 L250 145 L280 110 L310 95" stroke="#E8601C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M200 200 L170 260 L150 310" stroke="#E8601C" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M200 200 L260 230 L300 270 L320 310" stroke="#E8601C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M200 200 L120 220 L80 250" stroke="#F5C842" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <path d="M160 140 L140 155 L125 165" stroke="#E8601C" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <path d="M250 145 L265 160" stroke="#E8601C" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <path d="M260 230 L275 215" stroke="#F5C842" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+      <!-- Bache central -->
+      <g class="bache-circle">
+        <ellipse cx="200" cy="200" rx="52" ry="38" fill="#0E0D0B" stroke="#E8601C" stroke-width="2"/>
+        <ellipse cx="200" cy="200" rx="42" ry="28" fill="#161512"/>
+        <!-- Agua en el bache -->
+        <ellipse cx="200" cy="205" rx="32" ry="18" fill="#1A3A5C" opacity="0.7"/>
+        <ellipse cx="195" cy="203" rx="12" ry="5" fill="#2a5a8c" opacity="0.5"/>
+        <!-- Reflejo en agua -->
+        <ellipse cx="200" cy="205" rx="30" ry="3" fill="rgba(100,160,220,0.15)"/>
+      </g>
+      <!-- Texto BACHE -->
+      <text x="200" y="207" text-anchor="middle" font-family="'Bebas Neue'" font-size="13" fill="#4a9acc" opacity="0.6" letter-spacing="2">BACHE</text>
+      <!-- Partículas de asfalto -->
+      <circle cx="145" cy="175" r="4" fill="#2C2B27"/>
+      <circle cx="265" cy="178" r="3" fill="#2C2B27"/>
+      <circle cx="155" cy="235" r="5" fill="#2C2B27"/>
+      <circle cx="258" cy="252" r="3.5" fill="#2C2B27"/>
+      <circle cx="130" cy="230" r="2.5" fill="#2C2B27"/>
+      <!-- Círculo exterior decorativo -->
+      <circle cx="200" cy="200" r="188" stroke="#E8601C" stroke-width="1" stroke-dasharray="8 12" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <div class="badge-hero">📍 Umán, Yucatán · Mejora Ciudadana</div>
+  <h1 class="hero-title">
+    Calles<br>Seguras<br><span>para Umán</span>
+  </h1>
+  <p class="hero-sub">
+    Diagnóstico ciudadano sobre el deterioro de vialidades, baches y mala pavimentación en el municipio de Umán, Yucatán — y la ruta legal para exigir soluciones.
+  </p>
+  <a class="hero-scroll" href="#diagnostico">
+    Explorar propuesta <span class="arrow">↓</span>
+  </a>
+</section>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ DIAGNÓSTICO ══════════════ -->
+<div id="diagnostico">
+  <div class="inner">
+    <div class="sec-label">01 — Diagnóstico</div>
+    <h2 class="sec-title">El Problema en Umán</h2>
+
+    <div class="diag-grid">
+      <div class="diag-card" data-delay="0">
+        <span class="diag-ico">🏚️</span>
+        <h3>Deterioro Estructural</h3>
+        <p>Calles de diversas colonias presentan baches, grietas y hundimientos sin atención desde hace años. Las reparaciones son temporales: tapan el bache, pero con las lluvias vuelve a aparecer.</p>
+      </div>
+      <div class="diag-card" data-delay="120">
+        <span class="diag-ico">🌧️</span>
+        <h3>Peligro en Temporada de Lluvias</h3>
+        <p>Al llenarse de agua, los baches se vuelven invisibles para conductores y peatones, provocando accidentes, caídas y daños a vehículos en calles como la C. 23 x 14, 12, 10 y 8.</p>
+      </div>
+      <div class="diag-card" data-delay="240">
+        <span class="diag-ico">🚨</span>
+        <h3>Riesgo para Servicios de Emergencia</h3>
+        <p>Ambulancias, bomberos y patrullas ven comprometidos sus tiempos de respuesta al circular por vialidades deterioradas, lo que puede costar vidas en situaciones críticas.</p>
+      </div>
+      <div class="diag-card" data-delay="360">
+        <span class="diag-ico">🏛️</span>
+        <h3>Responsable: Ayuntamiento de Umán</h3>
+        <p>La Dirección de Obras Públicas Municipales tiene la obligación constitucional y reglamentaria de mantener y rehabilitar las vialidades. El abandono implica incumplimiento de sus funciones.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ AFECTADOS / STATS ══════════════ -->
+<div id="afectados">
+  <div class="inner">
+    <div class="sec-label">02 — Impacto Social</div>
+    <h2 class="sec-title">¿A Quién Afecta?</h2>
+
+    <div class="stats-row">
+      <div class="stat-box" data-delay="0">
+        <div class="stat-num" data-target="4300">0</div>
+        <div class="stat-label">habitantes de Paseos de Itzincab beneficiados cuando el gobierno finalmente intervino (nov. 2025)</div>
+      </div>
+      <div class="stat-box" data-delay="150">
+        <div class="stat-num" data-target="81" data-suffix="%">0</div>
+        <div class="stat-label">de la población urbana mexicana considera los baches el problema #1 (2025)</div>
+      </div>
+      <div class="stat-box" data-delay="300">
+        <div class="stat-num" data-target="6" data-prefix="$" data-suffix="M">0</div>
+        <div class="stat-label">de pesos fue la inversión de emergencia estatal en calles ignoradas por años en Umán</div>
+      </div>
+      <div class="stat-box" data-delay="450">
+        <div class="stat-num" data-target="100" data-suffix="%">0</div>
+        <div class="stat-label">de los afectados son vecinos que pagan impuestos municipales sin recibir el servicio</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;padding:28px 32px;background:var(--gris-oscuro);border-left:3px solid var(--amarillo);border-radius:0 4px 4px 0;">
+      <p style="font-size:0.9rem;color:var(--gris-claro);line-height:1.7;">
+        <strong style="color:var(--amarillo);">Principales afectados:</strong> automovilistas, motociclistas, ciclistas, peatones, repartidores, transporte público y servicios de emergencia que dependen de vialidades en buen estado para su operación diaria.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ EVIDENCIAS ══════════════ -->
+<div id="evidencias">
+  <div class="inner">
+    <div class="sec-label">03 — Sustento Probatorio</div>
+    <h2 class="sec-title">Las Evidencias</h2>
+
+    <div class="ev-grid">
+      <div class="ev-card" data-delay="0">
+        <div class="ev-icon">📸</div>
+        <div class="ev-tipo">Evidencia Fotográfica</div>
+        <p>Fotografías de calles con baches y pavimento deteriorado en colonias como Centro (C.25 x 16 y 18) y Los Ceibos, con acumulación de agua durante lluvias.</p>
+      </div>
+      <div class="ev-card" data-delay="100">
+        <div class="ev-icon">🗣️</div>
+        <div class="ev-tipo">Testimonio Ciudadano</div>
+        <p>"Esa calle está terrible, está en muy mal estado, es peligrosa y más con estas lluvias." — Habitante de Umán (Sol Yucatán, jun. 2025)</p>
+      </div>
+      <div class="ev-card" data-delay="200">
+        <div class="ev-icon">📰</div>
+        <div class="ev-tipo">Noticias Locales Verificadas</div>
+        <p>Sol Yucatán (sep. 2025) y El Cronista Yucatán (nov. 2025) documentaron el problema. La Sec. de Infraestructura confirmó que "estas calles fueron ignoradas durante años".</p>
+      </div>
+      <div class="ev-card" data-delay="300">
+        <div class="ev-icon">📊</div>
+        <div class="ev-tipo">Dato Oficial</div>
+        <p>El propio gobierno estatal reconoció el rezago al iniciar obras de emergencia en Itzincab con inversión de más de 6 millones de pesos (nov. 2025).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ MARCO LEGAL ══════════════ -->
+<section id="legal">
+  <div class="sec-label">04 — Arsenal Jurídico</div>
+  <h2 class="sec-title">Leyes que nos Respaldan</h2>
+
+  <div class="legal-grid">
+    <div class="ley-card" data-delay="0">
+      <div class="ley-art">Art. 4° Constitucional</div>
+      <div class="ley-nombre">Derecho al Bienestar</div>
+      <div class="ley-desc">Toda persona tiene derecho a un entorno adecuado para su bienestar. Las calles deterioradas vulneran este derecho fundamental.</div>
+    </div>
+    <div class="ley-card" data-delay="80">
+      <div class="ley-art">Art. 8° Constitucional</div>
+      <div class="ley-nombre">Derecho de Petición</div>
+      <div class="ley-desc">Los ciudadanos pueden presentar peticiones escritas a las autoridades, quienes están obligadas a responder en un plazo razonable.</div>
+    </div>
+    <div class="ley-card" data-delay="160">
+      <div class="ley-art">Art. 35° Constitucional</div>
+      <div class="ley-nombre">Participación Ciudadana</div>
+      <div class="ley-desc">Los ciudadanos tienen derecho a participar en asuntos públicos, incluyendo la vigilancia de servicios municipales.</div>
+    </div>
+    <div class="ley-card" data-delay="240">
+      <div class="ley-art">Art. 115° Constitucional</div>
+      <div class="ley-nombre">Obligación Municipal</div>
+      <div class="ley-desc">Los municipios están obligados a prestar servicios públicos adecuados, incluido el mantenimiento de calles y vialidades.</div>
+    </div>
+    <div class="ley-card" data-delay="320">
+      <div class="ley-art">Ley de Gobierno Municipal de Yucatán</div>
+      <div class="ley-nombre">Infraestructura Vial Local</div>
+      <div class="ley-desc">Establece que los ayuntamientos deben mantener en buenas condiciones la infraestructura vial como servicio público esencial.</div>
+    </div>
+    <div class="ley-card" data-delay="400">
+      <div class="ley-art">Ley Gral. de Asentamientos Humanos</div>
+      <div class="ley-nombre">Ciudades Funcionales y Seguras</div>
+      <div class="ley-desc">Garantiza el derecho a ciudades seguras y con infraestructura adecuada para el desarrollo de sus habitantes.</div>
+    </div>
+  </div>
+</section>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ ACCIONES ══════════════ -->
+<div id="acciones">
+  <div class="inner">
+    <div class="sec-label">05 — Ruta de Acción</div>
+    <h2 class="sec-title">¿Cómo Exigir Soluciones?</h2>
+
+    <div class="timeline">
+      <div class="tl-item" data-delay="0">
+        <div class="tl-num">ACCIÓN 01</div>
+        <h4>Solicitud Formal al Ayuntamiento</h4>
+        <p>Redactar y entregar un escrito ciudadano firmado por vecinos, solicitando reparación inmediata de baches, repavimentación de calles deterioradas y supervisión constante. El Art. 8° Constitucional obliga a las autoridades a responder.</p>
+      </div>
+      <div class="tl-item" data-delay="150">
+        <div class="tl-num">ACCIÓN 02</div>
+        <h4>Solicitud de Transparencia (INAI / INAIP Yucatán)</h4>
+        <p>Exigir información pública sobre el presupuesto asignado a mantenimiento vial, contratos de pavimentación firmados y el calendario de obras públicas vigente en Umán. Si no se ejercen los recursos, hay responsabilidad administrativa.</p>
+      </div>
+      <div class="tl-item" data-delay="300">
+        <div class="tl-num">ACCIÓN 03</div>
+        <h4>Brigadas Vecinales de Reporte</h4>
+        <p>Organizar a los vecinos para identificar y documentar los puntos más dañados con fotografías, coordenadas GPS y fechas. Esta documentación es evidencia para cualquier recurso legal posterior.</p>
+      </div>
+      <div class="tl-item" data-delay="450">
+        <div class="tl-num">ACCIÓN 04</div>
+        <h4>Denuncia ante la Contraloría Municipal</h4>
+        <p>Si el Ayuntamiento cuenta con presupuesto pero no lo ejerce, presentar denuncia por omisión ante la Contraloría Municipal o la Secretaría de la Contraloría del Estado de Yucatán.</p>
+      </div>
+      <div class="tl-item" data-delay="600">
+        <div class="tl-num">ACCIÓN 05</div>
+        <h4>Iniciativa Ciudadana ante el Cabildo</h4>
+        <p>Proponer formalmente al Cabildo la creación de un programa permanente de mantenimiento vial con presupuesto etiquetado, calendario público por colonia y evaluación ciudadana trimestral.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ IMPACTO ══════════════ -->
+<section id="impacto">
+  <div class="sec-label">06 — Impacto Esperado</div>
+  <h2 class="sec-title">Si lo Logramos…</h2>
+
+  <div class="impacto-grid">
+    <div class="imp-card" data-delay="0">
+      <span class="imp-icon">🛡️</span>
+      <h4>Menos Accidentes</h4>
+      <p>Reducción significativa de caídas, choques y daños a vehículos derivados de baches ocultos en temporada de lluvias.</p>
+    </div>
+    <div class="imp-card" data-delay="100">
+      <span class="imp-icon">🚗</span>
+      <h4>Mejor Movilidad</h4>
+      <p>Traslados más seguros y fluidos hacia escuelas, trabajos y comercios para toda la comunidad de Umán.</p>
+    </div>
+    <div class="imp-card" data-delay="200">
+      <span class="imp-icon">💰</span>
+      <h4>Ahorro Económico Familiar</h4>
+      <p>Menos gastos en reparaciones de vehículos y motocicletas dañados por el mal estado de las vialidades.</p>
+    </div>
+    <div class="imp-card" data-delay="300">
+      <span class="imp-icon">🚑</span>
+      <h4>Emergencias más Rápidas</h4>
+      <p>Ambulancias y servicios de rescate con tiempo de respuesta óptimo, lo que puede salvar vidas en situaciones críticas.</p>
+    </div>
+    <div class="imp-card" data-delay="400">
+      <span class="imp-icon">🏙️</span>
+      <h4>Imagen Urbana Digna</h4>
+      <p>Un municipio con calles en buen estado proyecta desarrollo, atrae inversión y genera orgullo entre sus habitantes.</p>
+    </div>
+    <div class="imp-card" data-delay="500">
+      <span class="imp-icon">🤝</span>
+      <h4>Confianza Ciudadana</h4>
+      <p>Demostrar que la participación ciudadana organizada sí puede obligar a las autoridades a cumplir sus responsabilidades.</p>
+    </div>
+  </div>
+</section>
+
+<div class="asphalt-divider"></div>
+
+<!-- ══════════════ CIERRE ══════════════ -->
+<div id="cierre">
+  <p class="cierre-q">
+    ¿Hasta cuándo vamos a esperar que el gobierno cumpla lo que ya es nuestra obligación exigir?
+  </p>
+  <p class="cierre-sub">La organización ciudadana es el primer bache que hay que reparar.</p>
+</div>
+
+<script>
+// ── INTERSECTION OBSERVER ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const delay = parseInt(el.dataset.delay || 0);
+    setTimeout(() => {
+      el.classList.add('visible');
+      // Contador animado
+      const numEl = el.querySelector('.stat-num') || (el.classList.contains('stat-box') ? el.querySelector('.stat-num') : null);
+      if (numEl && numEl.dataset.target) animateCount(numEl);
+    }, delay);
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.diag-card, .stat-box, .ev-card, .ley-card, .tl-item, .imp-card').forEach(el => observer.observe(el));
+
+// ── CONTADOR ──
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  let start = null;
+  const duration = 1600;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = Math.floor(ease * target);
+    el.textContent = prefix + val.toLocaleString('es-MX') + suffix;
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = prefix + target.toLocaleString('es-MX') + suffix;
+  };
+  requestAnimationFrame(step);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelector('.hero-scroll').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('diagnostico').scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>
